@@ -92,6 +92,132 @@ button {
 
   </button>
 
+<!-- MODULO RICHIESTA TAXI NCL SIENA -->
+<div style="background:#ffffff;color:#222;padding:20px;border-radius:12px;margin:20px auto;max-width:500px;text-align:left;">
+
+<h2 style="text-align:center;color:#10243a;">RICHIEDI UN TAXI</h2>
+
+<form id="taxiForm">
+
+<label>Indirizzo di partenza</label>
+<input id="partenza" type="text" placeholder="Inserisci indirizzo o posizione" required style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+<button type="button" onclick="rilevaGPS()" style="width:100%;padding:12px;background:#167c45;color:white;border:0;border-radius:6px;">
+📍 RILEVA LA MIA POSIZIONE GPS
+</button>
+
+<p id="gpsStatus" style="font-size:13px;color:#555;"></p>
+<input type="hidden" id="coordinate">
+
+<label>Destinazione</label>
+<input id="destinazione" type="text" required placeholder="Dove devi andare?" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+<label>Numero passeggeri</label>
+<select id="passeggeri" style="width:100%;padding:12px;margin:8px 0;">
+<option>1</option><option>2</option><option>3</option><option>4</option>
+<option>5</option><option>6</option><option>7</option><option>8</option>
+</select>
+
+<label>Bagagli</label>
+<select id="bagagli" style="width:100%;padding:12px;margin:8px 0;">
+<option>No</option><option>Sì</option>
+</select>
+
+<label>Animali a bordo</label>
+<select id="animali" style="width:100%;padding:12px;margin:8px 0;">
+<option>No</option><option>Sì</option>
+</select>
+
+<label>Orario del servizio</label>
+<select id="orario" style="width:100%;padding:12px;margin:8px 0;">
+<option value="Subito">Subito</option>
+<option value="Prenotazione">Prenotazione</option>
+</select>
+
+<label>Data e ora della prenotazione (se necessarie)</label>
+<input id="dataOra" type="datetime-local" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+<label>Numero di telefono</label>
+<input id="telefono" type="tel" required placeholder="+39" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+<label>Modalità di pagamento</label>
+<select id="pagamento" style="width:100%;padding:12px;margin:8px 0;">
+<option>Contanti</option>
+<option>Carta di credito/debito</option>
+<option>Bancomat</option>
+<option>Indifferente</option>
+</select>
+
+<label>Note aggiuntive</label>
+<textarea id="note" placeholder="Eventuali richieste particolari" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;"></textarea>
+
+<button type="submit" style="width:100%;padding:16px;background:#167c45;color:white;border:0;border-radius:8px;font-weight:bold;font-size:16px;">
+INVIA RICHIESTA TAXI
+</button>
+
+</form>
+</div>
+
+<script>
+function rilevaGPS() {
+  const status = document.getElementById("gpsStatus");
+
+  if (!navigator.geolocation) {
+    status.textContent = "GPS non disponibile.";
+    return;
+  }
+
+  status.textContent = "Ricerca posizione in corso...";
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      document.getElementById("coordinate").value =
+        lat + "," + lon;
+
+      status.textContent =
+        "Posizione GPS rilevata. Coordinate: " +
+        lat.toFixed(6) + ", " + lon.toFixed(6) +
+        ". Inserisci o verifica l'indirizzo.";
+    },
+    function() {
+      status.textContent =
+        "Posizione non disponibile. Inserisci manualmente l'indirizzo.";
+    },
+    {enableHighAccuracy:true, timeout:15000}
+  );
+}
+
+document.getElementById("taxiForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (document.getElementById("orario").value === "Prenotazione" &&
+      !document.getElementById("dataOra").value) {
+    alert("Inserisci la data e l'ora della prenotazione.");
+    return;
+  }
+
+  const richiesta = {
+    partenza: document.getElementById("partenza").value,
+    coordinate: document.getElementById("coordinate").value,
+    destinazione: document.getElementById("destinazione").value,
+    passeggeri: document.getElementById("passeggeri").value,
+    bagagli: document.getElementById("bagagli").value,
+    animali: document.getElementById("animali").value,
+    orario: document.getElementById("orario").value,
+    dataOra: document.getElementById("dataOra").value,
+    telefono: document.getElementById("telefono").value,
+    pagamento: document.getElementById("pagamento").value,
+    note: document.getElementById("note").value
+  };
+
+  alert("Richiesta compilata correttamente!\n\n" +
+    "Il collegamento al servizio taxi sarà attivato nel prossimo passaggio.");
+});
+</script>
+<!-- FINE MODULO NCL SIENA -->
   <p>Servizio riservato ai clienti NCL Siena</p>
 
 </div>
